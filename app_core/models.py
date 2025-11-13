@@ -1,5 +1,5 @@
 from sqlalchemy.ext.asyncio import AsyncAttrs, async_sessionmaker, create_async_engine
-import config
+from . import config
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 from sqlalchemy import ForeignKey
 from sqlalchemy import  DateTime, Integer, String, func
@@ -36,7 +36,7 @@ class Answer(Base):
     __tablename__ = "answer"
     
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    question_id: Mapped[int] = mapped_column(ForeignKey('question.id')) 
+    question_id: Mapped[int] = mapped_column(ForeignKey('question.id', ondelete='CASCADE')) 
     user_id: Mapped[str] = mapped_column(String)
     text_answer: Mapped[str] = mapped_column(String, index=True)
     created_at: Mapped[datetime.datetime] = mapped_column(

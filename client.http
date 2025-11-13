@@ -1,0 +1,87 @@
+### Базовый URL
+@base_url = http://localhost:8000
+
+### Получить список всех вопросов
+GET {{base_url}}/questions/
+
+###
+
+### Создать новый вопрос
+POST {{base_url}}/questions/
+Content-Type: application/json
+
+{
+  "text_question": "Какой самый популярный язык программирования в 2025 году?"
+}
+
+###
+
+### Получить конкретный вопрос с ID (замените ID на актуальный)
+GET {{base_url}}/questions/1
+
+###
+
+### Добавить ответ к вопросу (замените ID вопроса на актуальный)
+POST {{base_url}}/questions/1/answers/
+Content-Type: application/json
+
+{
+  "user_id": "user_12345",
+  "text_answer": "Python - это один из самых популярных языков программирования в 2025 году."
+}
+
+###
+
+### Получить конкретный ответ (замените ID на актуальный)
+GET {{base_url}}/answers/1
+
+###
+
+### Удалить ответ (замените ID на актуальный)
+DELETE {{base_url}}/answers/1
+
+###
+
+### Создать вопрос для тестирования каскадного удаления
+POST {{base_url}}/questions/
+Content-Type: application/json
+
+{
+  "text_question": "Тестовый вопрос для проверки каскадного удаления"
+}
+
+###
+
+### Добавить несколько ответов к вопросу для проверки каскадного удаления
+POST {{base_url}}/questions/2/answers/
+Content-Type: application/json
+
+{
+  "user_id": "user_67890",
+  "text_answer": "Первый ответ на тестовый вопрос"
+}
+
+###
+
+POST {{base_url}}/questions/2/answers/
+Content-Type: application/json
+
+{
+  "user_id": "user_11111",
+  "text_answer": "Второй ответ на тестовый вопрос"
+}
+
+###
+
+### Получить вопрос с ответами для проверки
+GET {{base_url}}/questions/2
+
+###
+
+### Удалить вопрос (должно каскадно удалить все ответы)
+DELETE {{base_url}}/questions/2
+
+###
+
+### Попытка получить удаленный вопрос (должна вернуть 404)
+GET {{base_url}}/questions/2

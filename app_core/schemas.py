@@ -4,7 +4,7 @@ from typing import List, Optional
 
 
 class QuestionCreate(BaseModel):
-    textquestions: str
+    text_question: str
 
 class QuestionResponse(BaseModel):
     id: int 

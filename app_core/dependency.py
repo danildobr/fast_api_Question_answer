@@ -1,6 +1,6 @@
 from typing import Annotated, AsyncGenerator
 from fastapi import Depends
-from models import Session
+from app_core.models import Session
 from sqlalchemy.ext.asyncio import AsyncSession
 
 
