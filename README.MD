@@ -29,8 +29,7 @@ API-сервис для вопросов и ответов. Позволяет �
 
 1. Клонируйте репозиторий:
 ```bash
-git clone <url>
-cd <project-name>
+git clone git@github.com:danildobr/fast_api_Question_answer.git
 ```
 
 2. Запустите приложение:
